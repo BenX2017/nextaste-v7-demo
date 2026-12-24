@@ -11,7 +11,7 @@
     if(ids.includes(params.get('user')))user.value=params.get('user');
   }
   brand.onchange=users;users();
-  $('#staff-form').onsubmit=e=>{e.preventDefault();location.href='workbench.html?'+new URLSearchParams({brand:brand.value,user:user.value})};
+  $('#staff-form').onsubmit=e=>{e.preventDefault();const back=NXDemoLogin.takeReturnTo(u=>!u.includes('user=supplier'));if(back){location.href=back;return}location.href='workbench.html?'+new URLSearchParams({brand:brand.value,user:user.value})};
   const invites=NXData.vendors;
   const code=(params.get('invite')||'').toUpperCase();
   let chosen=code||'CY-B';
@@ -42,8 +42,9 @@
   }
   function summary(){
     const tasks=NXData.load().records.filter(b=>b.brand==='kcoffee' && b.review?.sent.includes(chosen));
+    const back=NXDemoLogin.takeReturnTo(u=>u.includes('user=supplier'));
     $('nav').hidden=true;
-    vendor.innerHTML=`<h2 id="company-title"></h2><a class="primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="workbench.html?user=supplier&page=invites&invite=${encodeURIComponent(chosen)}">进入我的研发任务 →</a><div class="invitations"></div><button id="exit">退出登录</button>`;
+    vendor.innerHTML=`<h2 id="company-title"></h2><a class="primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${(back||`workbench.html?user=supplier&page=invites&invite=${encodeURIComponent(chosen)}`).replaceAll('"','&quot;')}">进入我的研发任务 →</a><div class="invitations"></div><button id="exit">退出登录</button>`;
     $('#company-title').textContent=invites[chosen].name;
     const list=vendor.querySelector('.invitations');
     if(!tasks.length)list.textContent='暂无已下发的提案邀请';
