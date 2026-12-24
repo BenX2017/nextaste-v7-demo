@@ -3,7 +3,7 @@
 <body data-screen-label="P01 登录"><main>
 <div class="logo"><img src="assets/icon.png" alt=""><img src="assets/word.png" alt="NexTaste"></div>
 <h1>味界智研</h1><p>产品全生命周期管理平台</p>
-<form id="demo-auth" method="post"><label>账号<input name="account" autocomplete="username" required></label><label>密码<input name="password" type="password" autocomplete="current-password" required></label><p id="auth-error" role="alert" hidden></p><button class="primary" type="submit">登录 <span>→</span></button></form>
+<form id="demo-auth" onsubmit="return false"><label>账号<input name="account" autocomplete="username" required></label><label>密码<input name="password" type="password" autocomplete="current-password" required></label><p id="auth-error" role="alert" hidden></p><button class="primary" type="submit">登录 <span>→</span></button></form>
 <section id="role-picker" hidden aria-labelledby="role-title">
 <h2 id="role-title" tabindex="-1">选择工作身份</h2>
 <nav aria-label="身份类型"><button type="button" data-auth-tab="staff" aria-pressed="true">内部人员</button><button type="button" data-auth-tab="supplier" aria-pressed="false">供应商</button></nav>
