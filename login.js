@@ -57,12 +57,47 @@
       line('div','提案截止日　'+b.deadline);
       list.append(item);
     }
-    $('#exit').onclick=()=>{location.href='index.html?mode=supplier'};
+    $('#exit').onclick=logout;
   }
   function switchTab(id){
     document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.authTab===id)));
     $('#staff-form').hidden=id!=='staff';vendor.hidden=id==='staff';vendor.replaceChildren();if(!vendor.hidden)start();
   }
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.authTab));
-  if(params.has('invite')||params.get('mode')==='supplier')switchTab('supplier');
+  function showStep(focus = false) {
+    const active = NXDemoLogin.active();
+    $('#demo-auth').hidden = active;
+    $('#role-picker').hidden = !active;
+    if (active) {
+      $('nav').hidden = false;
+      switchTab(params.has('invite') || params.get('mode') === 'supplier' ? 'supplier' : 'staff');
+      if (focus) $('#role-title').focus();
+    }
+  }
+  function logout() {
+    NXDemoLogin.signOut();
+    location.replace('index.html');
+  }
+  $('#demo-auth').onsubmit = event => {
+    event.preventDefault();
+    const form = event.currentTarget, error = $('#auth-error');
+    try {
+      if (!NXDemoLogin.signIn(form.elements.account.value, form.elements.password.value)) {
+        error.textContent = '账号或密码不正确，请重试。';
+        error.hidden = false;
+        form.elements.password.select();
+        return;
+      }
+    } catch {
+      error.textContent = '浏览器无法保存本次会话，请允许站点存储后重试。';
+      error.hidden = false;
+      return;
+    }
+    form.reset();
+    error.hidden = true;
+    showStep(true);
+  };
+  $('#sign-out').onclick = logout;
+  window.addEventListener('pageshow', event => { if (event.persisted) showStep(); });
+  showStep();
 })();
