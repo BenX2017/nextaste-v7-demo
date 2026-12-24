@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers Builds 静态站点配置（无构建步骤，仓库根即站点根）
+  // 网址：https://nextaste-demo.<账户子域>.workers.dev
+  "name": "nextaste-demo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}

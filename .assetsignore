@@ -1,0 +1,5 @@
+# Workers 静态资源上传排除项（Workers 不会自动排除 .git，必须显式排除）
+.git
+.gitignore
+wrangler.jsonc
+.assetsignore
